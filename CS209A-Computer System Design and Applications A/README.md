@@ -1,4 +1,4 @@
-# CS209A — Computer System Design and Applications A
+# CS209A-Computer System Design and Applications A
 
 [![SUSTech](https://img.shields.io/badge/SUSTech-CS209A-blue)](https://www.sustech.edu.cn/)
 [![Language](https://img.shields.io/badge/Language-Java-orange)](https://www.java.com/)

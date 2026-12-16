@@ -1,4 +1,4 @@
-# Computer Networks (CS305)
+# CS305-Computer Networks
 
 [![SUSTech](https://img.shields.io/badge/SUSTech-CS305-blue)](https://www.sustech.edu.cn/)
 [![Course](https://img.shields.io/badge/Course-Computer%20Networks-green)]()

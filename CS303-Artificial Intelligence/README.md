@@ -1,4 +1,4 @@
-# Artificial Intelligence (CS303)
+# CS303-Artificial Intelligence
 
 [![SUSTech](https://img.shields.io/badge/SUSTech-CS303-8B5CF6?style=flat-square)](#) [![Language](https://img.shields.io/badge/Python-Notebooks-blue?style=flat-square&logo=python)](https://www.python.org/) [![Course](https://img.shields.io/badge/Course-Artificial%20Intelligence-purple?style=flat-square)](#) [![Status](https://img.shields.io/badge/Status-Completed-success?style=flat-square)](#)
 

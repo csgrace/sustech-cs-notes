@@ -1,4 +1,4 @@
-# 2048 Game
+# CS109 Project
 
 [![SUSTech](https://img.shields.io/badge/SUSTech-CS109-blue)](https://www.sustech.edu.cn/)
 [![Course](https://img.shields.io/badge/Course-Java%20Programming-green)]()
