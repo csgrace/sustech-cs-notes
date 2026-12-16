@@ -1,4 +1,4 @@
-# CS207 Project
+# CS207 Project - FPGA-based Range Hood Controller
 
 [![SUSTech](https://img.shields.io/badge/SUSTech-CS207-blue)](https://www.sustech.edu.cn/)
 [![Course](https://img.shields.io/badge/Course-Digital%20Logic-green)]()

@@ -1,4 +1,4 @@
-# CS340 Project
+# CS340 Project - Bias Mitigation in Employment Prediction
 
 [![SUSTech](https://img.shields.io/badge/SUSTech-CS340-8B5CF6?style=flat-square)](#)
 [![Course](https://img.shields.io/badge/Course-Computational%20Ethics-purple?style=flat-square)](#)
