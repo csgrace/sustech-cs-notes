@@ -144,7 +144,7 @@
         <span><b>article_references</b> creates the citation graph between articles.</span>
       </div>
 
-      <img src="https://raw.githubusercontent.com/csgrace/Database_principle/main/project2/E-R%E5%9B%BE%20v1.drawio.png" alt="Project 2 PostgreSQL E-R diagram" class="er-diagram" />
+      <img src="https://raw.githubusercontent.com/csgrace/sustech-cs-notes/main/CS307-Database%20Principles/project2/E-R%E5%9B%BE%20v1.drawio.png" alt="Project 2 PostgreSQL E-R diagram" class="er-diagram" />
     </section>
   </div>
 </template>
