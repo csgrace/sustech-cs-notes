@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QQ Farm · Terminal + JavaFX GUI — CS209A</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
+  <link rel="shortcut icon" href="favicon.svg?v=1">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/demos.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">CS209A</a>
+      <ul class="nav-links">
+        <li><a href="index.html">← 返回首页</a></li>
+        <li><a href="data-lab.html">Data Lab</a></li>
+        <li><a href="https://github.com/csgrace/CS209A" target="_blank" rel="noopener">GitHub ↗</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="demo-page hybrid-page">
+    <!-- Hero — Slim -->
+    <section class="demo-hero farm-hero">
+      <div class="hero-content">
+        <div class="demo-kicker">CS209A · ASSIGNMENT 2 · CONCURRENCY IN ACTION</div>
+        <h1>QQ 农场 · Terminal + JavaFX GUI</h1>
+        <p class="hero-desc">模拟 Java Socket + 多线程 + synchronized 互斥锁。左边终端输入命令，右边 JavaFX 风格窗口实时显示农场状态。</p>
+      </div>
+      <div class="hero-glow"></div>
+    </section>
+
+    <!-- How It Works — Rules Section -->
+    <section class="rules-section">
+      <div class="rules-section-header">
+        <span class="eyebrow">CONCURRENCY RULES</span>
+        <h2>How It Works</h2>
+        <p class="rules-subtitle">四条并发规则保证偷菜系统的线程安全</p>
+      </div>
+      <div class="rules-grid">
+        <div class="rule-card" data-rule="mutex">
+          <div class="rule-card-inner">
+            <div class="rule-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <rect x="6" y="12" width="16" height="12" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M10 12V8a4 4 0 1 1 8 0v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="14" cy="17.5" r="1.8" fill="currentColor"/>
+                <rect x="13" y="18.5" width="2" height="3" rx="0.5" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="rule-content">
+              <h4>synchronized 互斥锁</h4>
+              <p>每个受害者（victim）对应一个锁。同一时间只有一个线程能进入临界区执行偷菜操作，其他线程必须等待锁释放。</p>
+            </div>
+            <div class="rule-number">01</div>
+          </div>
+        </div>
+        <div class="rule-card" data-rule="home">
+          <div class="rule-card-inner">
+            <div class="rule-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <path d="M5 13L14 5l9 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 11.5V22h12V11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="11" y="15" width="6" height="7" stroke="currentColor" stroke-width="1.5" rx="0.5"/>
+                <circle cx="14" cy="20" r="0.8" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="rule-content">
+              <h4>在家保护机制</h4>
+              <p>如果受害者正在查看自己的农场（viewing own farm），所有偷菜请求都会被<strong>拒绝</strong>。只有受害者不在家时才能被偷。</p>
+            </div>
+            <div class="rule-number">02</div>
+          </div>
+        </div>
+        <div class="rule-card" data-rule="limit">
+          <div class="rule-card-inner">
+            <div class="rule-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <rect x="4" y="6" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M4 18l5-3 4 2 5-4 5 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M4 14c4 0 5-2 8-1s4 3 8 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+                <text x="14" y="23" text-anchor="middle" font-size="5" fill="currentColor" font-weight="bold">25%</text>
+              </svg>
+            </div>
+            <div class="rule-content">
+              <h4>25% 偷菜上限</h4>
+              <p>每次访问会话（visit → leave → revisit）最多只能偷走成熟作物的 25%。离开再回来算新会话。</p>
+            </div>
+            <div class="rule-number">03</div>
+          </div>
+        </div>
+        <div class="rule-card" data-rule="concurrent">
+          <div class="rule-card-inner">
+            <div class="rule-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <path d="M14 3l2.5 6 6.5.8-4.8 4.5 1.2 6.5L14 17.6 8.6 20.8l1.2-6.5L5 9.8 11.5 9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <circle cx="8" cy="18" r="2" stroke="currentColor" stroke-width="1.4"/>
+                <circle cx="20" cy="18" r="2" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M6 22v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M22 22v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="rule-content">
+              <h4>CountDownLatch 并发测试</h4>
+              <p>两个客户端同时偷菜 — 使用 <code>Promise.all</code> 模拟 CountDownLatch，观察 mutex 如何序列化并发访问。</p>
+            </div>
+            <div class="rule-number">04</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Walkthrough Steps -->
+    <section class="demo-section walkthrough-section">
+      <div class="section-header">
+        <span class="eyebrow">STEP-BY-STEP GUIDE</span>
+        <h2>Click each step to run the command</h2>
+      </div>
+      <div class="walkthrough">
+        <div class="wt-steps">
+          <div class="wt-step" data-step="1">
+            <div class="wt-num">1</div>
+            <div class="wt-body">
+              <div class="wt-cmd"><code>java -jar Server.jar</code></div>
+              <div class="wt-desc">启动服务器。模拟 <code>ServerSocket</code> 在 5050 端口监听。NPC（bob, charlie, diana）自动连接。</div>
+              <button class="wt-run" data-cmd="java -jar Server.jar">▶ Run</button>
+            </div>
+          </div>
+          <div class="wt-step" data-step="2">
+            <div class="wt-num">2</div>
+            <div class="wt-body">
+              <div class="wt-cmd"><code>login alice</code></div>
+              <div class="wt-desc">以 "alice" 身份登录。初始 40 金币。JavaFX 窗口显示你的农场。</div>
+              <button class="wt-run" data-cmd="login alice">▶ Run</button>
+            </div>
+          </div>
+          <div class="wt-step" data-step="3">
+            <div class="wt-num">3</div>
+            <div class="wt-body">
+              <div class="wt-cmd"><code>plant 0 0</code></div>
+              <div class="wt-desc">在 (0,0) 种菜。花费 5 金币。作物立即成熟为 🌻。</div>
+              <button class="wt-run" data-cmd="plant 0 0">▶ Run</button>
+            </div>
+          </div>
+          <div class="wt-step" data-step="4">
+            <div class="wt-num">4</div>
+            <div class="wt-body">
+              <div class="wt-cmd"><code>plant 1 1</code></div>
+              <div class="wt-desc">在 (1,1) 种菜。现在你有 2 个成熟作物了。</div>
+              <button class="wt-run" data-cmd="plant 1 1">▶ Run</button>
+            </div>
+          </div>
+          <div class="wt-step" data-step="5">
+            <div class="wt-num">5</div>
+            <div class="wt-body">
+              <div class="wt-cmd"><code>visit bob</code></div>
+              <div class="wt-desc">访问 bob 的农场。JavaFX 切换到 bob 的作物。开始新的偷菜会话。</div>
+              <button class="wt-run" data-cmd="visit bob">▶ Run</button>
+            </div>
+          </div>
+          <div class="wt-step" data-step="6">
+            <div class="wt-num">6</div>
+            <div class="wt-body">
+              <div class="wt-cmd"><code>steal bob</code></div>
+              <div class="wt-desc">偷 bob 的菜！进入 <code>synchronized(victim)</code> 临界区。获得 +3 金币。</div>
+              <button class="wt-run" data-cmd="steal bob">▶ Run</button>
+            </div>
+          </div>
+          <div class="wt-step" data-step="7">
+            <div class="wt-num">7</div>
+            <div class="wt-body">
+              <div class="wt-cmd"><code>demo</code></div>
+              <div class="wt-desc">🎬 自动演示一次完整的成功偷菜流程 — visit → steal → 结果分析。</div>
+              <button class="wt-run" data-cmd="demo">▶ Run</button>
+            </div>
+          </div>
+          <div class="wt-step" data-step="8">
+            <div class="wt-num">8</div>
+            <div class="wt-body">
+              <div class="wt-cmd"><code>concurrent</code></div>
+              <div class="wt-desc">⚡ CountDownLatch！两个线程同时偷菜，观察互斥锁如何序列化访问。</div>
+              <button class="wt-run" data-cmd="concurrent">▶ Run</button>
+            </div>
+          </div>
+        </div>
+        <div class="wt-auto">
+          <button id="wt-autorun" class="wt-autorun-btn">▶▶ Auto-Run All Steps</button>
+          <span class="wt-auto-hint">自动执行完整演示</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Demo: Terminal + JavaFX GUI -->
+    <section id="demo-main" class="demo-section hybrid-section">
+      <div class="hybrid-layout">
+        <!-- Left: Terminal -->
+        <div class="hybrid-terminal">
+          <div class="term-box">
+            <div class="term-box-header">
+              <span class="term-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span>
+              <span class="term-box-title">Client.java — localhost:5050</span>
+            </div>
+            <div id="terminal-output" class="terminal-output">
+              <div class="term-line welcome">
+                <span class="term-welcome">╔══════════════════════════════════════════════════╗</span>
+              </div>
+              <div class="term-line welcome">
+                <span class="term-welcome">║  CS209A Assignment 2 — QQ Farm Terminal v1.0     ║</span>
+              </div>
+              <div class="term-line welcome">
+                <span class="term-welcome">║  Java Socket + Multithreading + synchronized      ║</span>
+              </div>
+              <div class="term-line welcome">
+                <span class="term-welcome">╚══════════════════════════════════════════════════╝</span>
+              </div>
+              <div class="term-line info">输入 <code>help</code> 查看命令列表，或点击上方步骤按钮开始</div>
+            </div>
+            <div class="term-quickbar">
+              <span class="qk-label">快捷:</span>
+              <button class="qk-btn" data-cmd="java -jar Server.jar">server</button>
+              <button class="qk-btn" data-cmd="login alice">login</button>
+              <button class="qk-btn" data-cmd="players">players</button>
+              <button class="qk-btn" data-cmd="plant 0 0">plant</button>
+              <button class="qk-btn" data-cmd="harvest 0 0">harvest</button>
+              <button class="qk-btn" data-cmd="visit bob">visit</button>
+              <button class="qk-btn" data-cmd="steal bob">steal</button>
+              <button class="qk-btn" data-cmd="demo">🎬 demo</button>
+              <button class="qk-btn" data-cmd="concurrent">concurrent</button>
+            </div>
+            <div class="term-input-row">
+              <span class="term-prompt-arrow">➜</span>
+              <input type="text" id="term-input" class="term-input" placeholder="输入命令..." autocomplete="off" spellcheck="false" />
+              <button id="term-send" class="term-send">↵</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: JavaFX-style GUI Window -->
+        <div class="hybrid-javafx">
+          <div id="javafx-window" class="javafx-window">
+            <div class="jfx-titlebar">
+              <span class="jfx-icon">🌻</span>
+              <span class="jfx-title" id="jfx-title-text">QQ Farm — Not Logged In</span>
+              <span class="jfx-controls"><span class="jfx-ctrl min">─</span><span class="jfx-ctrl max">□</span><span class="jfx-ctrl close">✕</span></span>
+            </div>
+            <div class="jfx-menubar">
+              <span class="jfx-menu">File</span>
+              <span class="jfx-menu">Actions</span>
+              <span class="jfx-menu">Help</span>
+            </div>
+            <div class="jfx-content">
+              <div class="jfx-info-bar">
+                <div class="jfx-info-item">
+                  <span class="jfx-info-label">Player:</span>
+                  <span class="jfx-info-value" id="jfx-player-name">—</span>
+                </div>
+                <div class="jfx-info-item">
+                  <span class="jfx-info-label">Coins:</span>
+                  <span class="jfx-info-value" id="jfx-coins">0</span>
+                </div>
+                <div class="jfx-info-item">
+                  <span class="jfx-info-label">Status:</span>
+                  <span class="jfx-info-value" id="jfx-status">Waiting for login...</span>
+                </div>
+                <div class="jfx-info-item">
+                  <span class="jfx-info-label">Viewing:</span>
+                  <span class="jfx-info-value" id="jfx-viewing">—</span>
+                </div>
+              </div>
+              <div class="jfx-grid-area">
+                <div class="jfx-grid-label" id="jfx-grid-label">Farm Grid</div>
+                <div id="jfx-farm-grid" class="jfx-farm-grid">
+                </div>
+              </div>
+              <div class="jfx-actions">
+                <button class="jfx-btn" id="jfx-btn-plant" disabled>🌱 Plant</button>
+                <button class="jfx-btn" id="jfx-btn-harvest" disabled>🧺 Harvest</button>
+                <button class="jfx-btn" id="jfx-btn-visit" disabled>👥 Visit</button>
+                <button class="jfx-btn steal" id="jfx-btn-steal" disabled>🦹 Steal</button>
+                <button class="jfx-btn home" id="jfx-btn-home" disabled>🏠 Home</button>
+              </div>
+              <div class="jfx-statusbar">
+                <span id="jfx-statusbar-msg">Ready. Click a step above or type a command.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <span>CS209A · QQ Farm Terminal + JavaFX GUI Demo</span>
+      <a href="https://github.com/csgrace/CS209A" target="_blank" rel="noopener">View on GitHub ↗</a>
+    </div>
+  </footer>
+
+  <script src="js/qq-farm-engine.js"></script>
+  <script src="js/qq-farm-hybrid.js"></script>
+</body>
+</html>
